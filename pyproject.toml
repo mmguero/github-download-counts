@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "github-download-counts"
-version = "1.1.0"
+version = "1.1.1"
 authors = [
   { name="Seth Grover", email="mero.mero.guero@gmail.com" },
 ]
@@ -17,10 +17,10 @@ classifiers = [
     "Programming Language :: Python :: 3"
 ]
 dependencies = [
-    "mmguero==2.0.4",
-    "beautifulsoup4==4.14.3",
+    "mmguero>=2.2.3",
+    "beautifulsoup4==4.15.0",
     "github3.py==4.0.1",
-    "dateparser==1.2.2"
+    "dateparser==1.4.2"
 ]
 
 [project.urls]
