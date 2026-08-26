@@ -234,9 +234,14 @@ def main():
                             allow_redirects=True,
                         )
                         pkgsResponse.raise_for_status()
-                        if (packagesJson := mmguero.load_str_if_json(pkgsResponse.content)) and isinstance(
-                            packagesJson, list
-                        ):
+                        pkgsResponseContent = pkgsResponse.content
+                        if (
+                            packagesJson := mmguero.load_str_if_json(
+                                pkgsResponseContent.decode("utf-8")
+                                if isinstance(pkgsResponseContent, (bytes, bytearray, memoryview))
+                                else str(pkgsResponseContent)
+                            )
+                        ) and isinstance(packagesJson, list):
                             packages.extend(
                                 [x for x in packagesJson if any([v.match(x['name']) for k, v in imageRegexes.items()])]
                             )
@@ -265,9 +270,14 @@ def main():
                     allow_redirects=True,
                 )
                 versionsResponse.raise_for_status()
-                if (versionsJson := mmguero.load_str_if_json(versionsResponse.content)) and isinstance(
-                    versionsJson, list
-                ):
+                versionsResponseContent = versionsResponse.content
+                if (
+                    versionsJson := mmguero.load_str_if_json(
+                        versionsResponseContent.decode("utf-8")
+                        if isinstance(versionsResponseContent, (bytes, bytearray, memoryview))
+                        else str(versionsResponseContent)
+                    )
+                ) and isinstance(versionsJson, list):
                     # only consider versions where the tag creation date is in our search time frame, and
                     #   the tag name(s) match the regex filter (if specified)
                     versions.extend(
