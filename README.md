@@ -9,24 +9,22 @@ usage: github_download_counts.py <arguments>
 
 Display download statistics from GitHub repositories
 
-* Access to the GitHub API is done using your personal access token (PAT).
-  See https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens
-  for information about PATs.
+* Access to the GitHub API is done using your personal access token (PAT). See https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens for information about PATs.
 
 options:
+  -h, --help            show this help message and exit
   --verbose, -v         Increase verbosity (e.g., -v, -vv, etc.)
-  -t <str>, --token <str>
-                        GitHub API token
+  -t, --token <str>     GitHub API token
   --token-file <str>    GitHub API token (read from filename)
-  -r [REPOS ...], --repo [REPOS ...]
+  -r, --repo [REPOS ...]
                         One or more GitHub repository/repositories (e.g., org/repo)
   --date-from <str>     Human readable date expression for beginning of search time frame (default: Jan 1 1970)
   --date-to <str>       Human readable date expression for ending of search time frame (default: now)
   --release [RELEASEREGEXES ...]
                         List of regular expressions against which to match releases (e.g., ^v24\.10)
-  -a [ASSETREGEXES ...], --asset [ASSETREGEXES ...]
+  -a, --asset [ASSETREGEXES ...]
                         List of regular expressions against which to match release assets (e.g., ^\w+.+\.iso\.01$, ^foobar_.*\.tar\.gz$
-  -i [IMAGEREGEXES ...], --image [IMAGEREGEXES ...]
+  -i, --image [IMAGEREGEXES ...]
                         List of regular expressions against which to match container images (e.g., ^foobar/barbaz$)
   --image-tag [IMAGETAGREGEXES ...]
                         List of regular expressions against which to match container image tags (e.g., ^24\.10)
